@@ -705,9 +705,7 @@ rbind_list <- \(x_list, deparse.level = 1) {
                         .dl_data(met_url(cl, '/', l$station, '/', fl$filename), 
                             cache_dir, checksum = info[[fl$filename]][['file:checksum']]) 
                     } else {
-                        # FIXME: remove me before moving to public server
-                        browser()
-                        warning('file "', fl$filename, '" cannot be downloaded')
+                        warning('file "', fl$filename, '" cannot be downloaded -> skipped')
                         NULL
                     }
                     })
