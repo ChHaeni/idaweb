@@ -463,7 +463,7 @@ search_by_parameter <- function(shortname, unit, group, description,
     # fix meta argument
     meta_data <- fix_meta_arg(meta_data)
     if ('datainventory' %in% names(meta_data)) {
-        sub_paras <- meta_data$parameter
+        sub_paras <- meta_data$parameters
         language <- match.arg(language)
         search_parameters <- list()
         if (!missing(shortname)) {
