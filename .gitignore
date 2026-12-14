@@ -1,3 +1,2 @@
-# ignore tests directory
-tests
+# ignore built vignettes
 vignettes/*.html
