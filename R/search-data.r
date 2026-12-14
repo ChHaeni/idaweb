@@ -127,7 +127,18 @@ met_search <- function(
     }
     # drop empty?
     if (drop_nodata) {
-        meta_data <- meta_data[sapply(meta_data, \(x) nrow(x$datainventory) > 0)]
+        if (inherits(meta_data, 'met_metadata')) {
+            if (nrow(meta_data$datainventory) == 0L) {
+                warning('no data available - returning NULL')
+                return(NULL)
+            }
+        } else {
+            meta_data <- meta_data[sapply(meta_data, \(x) nrow(x$datainventory) > 0)]
+            if (length(meta_data) == 0L) {
+                warning('no data available - returning NULL')
+                return(NULL)
+            }
+        }
     }
     meta_data
 }
