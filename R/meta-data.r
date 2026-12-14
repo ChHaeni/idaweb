@@ -44,8 +44,12 @@ collections <- function(set_name = NULL) {
     out <- lapply(set_names, \(x) {
         # fix url
         get_url <- met_url('api/stac/v1/collections/ch.meteoschweiz.ogd-', x)
-        # get info
-        httr::content(httr::GET(get_url))
+        # query server
+        msg <- httr::GET(get_url)
+        # capture server error
+        httr::stop_for_status(msg)
+        # return content
+        httr::content(msg)
     })
     # get ids
     ids <- sapply(out, '[[', 'id')

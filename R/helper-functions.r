@@ -692,9 +692,13 @@ rbind_list <- \(x_list, deparse.level = 1) {
     structure(c(
         list(collection = cl),
         lapply(x[-1], \(l) {
-            # get info on station
-            info <- httr::content(httr::GET(met_url('api/stac/v1/collections/', cl, '/items/', 
-                        l$station)))$assets
+            # query info on station
+            msg_info <- httr::GET(met_url('api/stac/v1/collections/', cl, '/items/', 
+                l$station))
+            # capture server error
+            httr::stop_for_status(msg_info)
+            # copy
+            info <- httr::content(msg_info)$assets
             # download files
             c(
                 l,
