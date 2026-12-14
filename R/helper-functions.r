@@ -732,11 +732,11 @@ rbind_list <- \(x_list, deparse.level = 1) {
     now <- lubridate::with_tz(Sys.time(), tz = 'UTC')
     yesterday_12UTC <- as.POSIXct(trunc(now, 'days') - 12 * 3600)
     current_year_jan1 <- as.POSIXct(trunc(now, 'years'))
-    from <- attr(meta_data, 'search_from')[1]
+    from <- attr(meta_data, 'search_fromto')[1]
     if (is.null(from)) {
         from <- attr(meta_data, 'data_since')
     }
-    to <- attr(meta_data, 'search_from')[2]
+    to <- attr(meta_data, 'search_fromto')[2]
     if (is.null(to)) {
         to <- attr(meta_data, 'data_till')
     }
